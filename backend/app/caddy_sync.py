@@ -8,13 +8,6 @@ from .models import Domain, Page, Proposal
 
 CADDY_ADMIN_URL = os.environ.get("CADDY_ADMIN_URL", "http://caddy:2019")
 ADMIN_DOMAIN = os.environ.get("ADMIN_DOMAIN", "panel.local.test")
-ACME_EMAIL = os.environ.get("ACME_EMAIL", "admin@example.com")
-CADDY_TLS_MODE = os.environ.get("CADDY_TLS_MODE", "auto")  # "auto" | "internal", páginas de clientes
-# El panel de admin se publica en un dominio real: por defecto emite con ACME
-# (Let's Encrypt) y deja el CA local de Caddy como respaldo, para que el panel siga
-# accesible si ACME/DNS falla. "internal" fuerza solo el CA local (entornos donde
-# el dominio del panel no resuelve públicamente, p. ej. panel.local.test).
-ADMIN_TLS_MODE = os.environ.get("ADMIN_TLS_MODE", "auto")  # "auto" | "internal"
 
 _TEMPLATE_DIR = os.environ.get(
     "CADDY_TEMPLATE_DIR",
@@ -48,9 +41,6 @@ def build_caddyfile(session: Session) -> str:
         proposal_hosts=proposal_hosts,
         proposal_only_hosts=proposal_only_hosts,
         admin_domain=ADMIN_DOMAIN,
-        acme_email=ACME_EMAIL,
-        pages_tls_internal=(CADDY_TLS_MODE == "internal"),
-        admin_tls_internal=(ADMIN_TLS_MODE == "internal"),
     )
 
 

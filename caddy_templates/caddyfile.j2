@@ -11,27 +11,16 @@
 {% endmacro -%}
 {
     admin 0.0.0.0:2019
-    email {{ acme_email }}
+    auto_https off
 }
 
-{{ admin_domain }} {
-{% if admin_tls_internal %}
-    tls internal
-{% else %}
-    tls {
-        issuer acme
-        issuer internal
-    }
-{% endif %}
+http://{{ admin_domain }} {
     reverse_proxy backend:8000
 }
 
 {% for page in pages %}
 {% for domain in page.domains %}
-{{ domain.hostname }} {
-{% if pages_tls_internal %}
-    tls internal
-{% endif %}
+http://{{ domain.hostname }} {
 {% if domain.hostname in proposal_hosts %}
 {{ proposals_handler() }}
 {% endif %}
@@ -49,10 +38,7 @@
 {% endfor %}
 {% endfor %}
 {% for hostname in proposal_only_hosts %}
-{{ hostname }} {
-{% if pages_tls_internal %}
-    tls internal
-{% endif %}
+http://{{ hostname }} {
 {{ proposals_handler() }}
     handle {
         respond 404

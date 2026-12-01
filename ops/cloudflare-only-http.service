@@ -1,0 +1,14 @@
+[Unit]
+Description=Restrict l-uploader HTTP(S) to Cloudflare IP ranges
+Documentation=https://www.cloudflare.com/ips/
+After=docker.service network-online.target
+Wants=network-online.target
+Requires=docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/cloudflare-only-http.sh
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

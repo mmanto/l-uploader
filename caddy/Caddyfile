@@ -1,6 +1,6 @@
 {
     admin 0.0.0.0:2019
-    email admin@example.com
+    auto_https off
 }
 
 :80 {

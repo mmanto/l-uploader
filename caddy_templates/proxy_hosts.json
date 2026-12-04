@@ -10,5 +10,49 @@
     "tls_server_name": "admin.clubes360.kairosgroup.ar",
     "host": "admin.clubes360.kairosgroup.ar",
     "origin": "https://admin.clubes360.kairosgroup.ar"
+  },
+  "sanmartin-clubes360.kairosgroup.ar": {
+    "upstream": "https://192.168.1.113",
+    "tls_server_name": "sanmartin.clubes360.kairosgroup.ar",
+    "host": "sanmartin.clubes360.kairosgroup.ar",
+    "origin": "https://sanmartin.clubes360.kairosgroup.ar"
+  },
+  "demo-clubes360.kairosgroup.ar": {
+    "upstream": "https://192.168.1.113",
+    "tls_server_name": "demo.clubes360.kairosgroup.ar",
+    "host": "demo.clubes360.kairosgroup.ar",
+    "origin": "https://demo.clubes360.kairosgroup.ar"
+  },
+  "demo-bell-clubes360.kairosgroup.ar": {
+    "upstream": "https://192.168.1.113",
+    "tls_server_name": "demo-bell.clubes360.kairosgroup.ar",
+    "host": "demo-bell.clubes360.kairosgroup.ar",
+    "origin": "https://demo-bell.clubes360.kairosgroup.ar"
+  },
+  "demo-rosas-clubes360.kairosgroup.ar": {
+    "upstream": "https://192.168.1.113",
+    "tls_server_name": "demo-rosas.clubes360.kairosgroup.ar",
+    "host": "demo-rosas.clubes360.kairosgroup.ar",
+    "origin": "https://demo-rosas.clubes360.kairosgroup.ar"
+  },
+  "demo-tolosa-clubes360.kairosgroup.ar": {
+    "upstream": "https://192.168.1.113",
+    "tls_server_name": "demo-tolosa.clubes360.kairosgroup.ar",
+    "host": "demo-tolosa.clubes360.kairosgroup.ar",
+    "origin": "https://demo-tolosa.clubes360.kairosgroup.ar"
+  },
+  "nodo360.kairosgroup.ar": {
+    "upstream": "https://192.168.1.208",
+    "tls_server_name": "nodo360.kairosgroup.ar",
+    "host": "nodo360.kairosgroup.ar",
+    "origin": "https://nodo360.kairosgroup.ar",
+    "insecure": true
+  },
+  "admin-nodo360.kairosgroup.ar": {
+    "upstream": "https://192.168.1.208",
+    "tls_server_name": "admin.nodo360.kairosgroup.ar",
+    "host": "admin.nodo360.kairosgroup.ar",
+    "origin": "https://admin.nodo360.kairosgroup.ar",
+    "insecure": true
   }
 }

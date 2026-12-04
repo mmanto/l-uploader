@@ -47,6 +47,9 @@ http://{{ hostname }} {
 {% endif %}
         transport http {
             tls_server_name {{ proxy.tls_server_name }}
+{% if proxy.insecure %}
+            tls_insecure_skip_verify
+{% endif %}
         }
     }
 }

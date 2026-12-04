@@ -53,6 +53,7 @@ def load_proxy_hosts() -> dict[str, dict[str, str]]:
             "tls_server_name": str(value.get("tls_server_name", hostname)),
             "host": str(value.get("host", hostname)),
             "origin": str(value["origin"]) if value.get("origin") else None,
+            "insecure": bool(value.get("insecure", False)),
         }
     return hosts
 

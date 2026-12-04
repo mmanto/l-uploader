@@ -1,0 +1,14 @@
+{
+  "clubes360.kairosgroup.ar": {
+    "upstream": "https://192.168.1.113"
+  },
+  "admin.clubes360.kairosgroup.ar": {
+    "upstream": "https://192.168.1.113"
+  },
+  "admin-clubes360.kairosgroup.ar": {
+    "upstream": "https://192.168.1.113",
+    "tls_server_name": "admin.clubes360.kairosgroup.ar",
+    "host": "admin.clubes360.kairosgroup.ar",
+    "origin": "https://admin.clubes360.kairosgroup.ar"
+  }
+}

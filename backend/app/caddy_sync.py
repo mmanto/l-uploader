@@ -1,3 +1,4 @@
+import json
 import os
 
 import httpx
@@ -18,6 +19,42 @@ _env = Environment(loader=FileSystemLoader(_TEMPLATE_DIR), trim_blocks=True, lst
 
 class CaddySyncError(Exception):
     pass
+
+
+def load_proxy_hosts() -> dict[str, dict[str, str]]:
+    """Hostnames que no sirven landings sino otro backend.
+
+    Vive en ``caddy_templates/proxy_hosts.json`` para poder cambiarlo sin
+    reconstruir la imagen: el directorio está montado en el contenedor. Cada
+    entrada es un upstream (string) o un objeto con ``upstream``,
+    ``tls_server_name``, ``host`` y ``origin``; los dos primeros usan el
+    hostname público por defecto. ``tls_server_name`` permite validar el
+    certificado del upstream contra otro nombre (p. ej. un alias fuera del
+    wildcard del origen), ``host`` fija el Host/X-Forwarded-Host que ve el
+    backend y ``origin`` reescribe el Origin del request (Next valida que el
+    Origin de una Server Action coincida con el Host).
+    """
+    path = os.path.join(_TEMPLATE_DIR, "proxy_hosts.json")
+    try:
+        with open(path, encoding="utf-8") as fh:
+            data = json.load(fh)
+    except FileNotFoundError:
+        return {}
+    if not isinstance(data, dict):
+        raise CaddySyncError(f"{path} debe ser un objeto JSON host -> upstream")
+    hosts = {}
+    for hostname, value in data.items():
+        if isinstance(value, str):
+            value = {"upstream": value}
+        if not isinstance(value, dict) or not value.get("upstream"):
+            raise CaddySyncError(f"{path}: {hostname} necesita un upstream")
+        hosts[str(hostname)] = {
+            "upstream": str(value["upstream"]),
+            "tls_server_name": str(value.get("tls_server_name", hostname)),
+            "host": str(value.get("host", hostname)),
+            "origin": str(value["origin"]) if value.get("origin") else None,
+        }
+    return hosts
 
 
 def build_caddyfile(session: Session) -> str:
@@ -41,6 +78,7 @@ def build_caddyfile(session: Session) -> str:
         proposal_hosts=proposal_hosts,
         proposal_only_hosts=proposal_only_hosts,
         admin_domain=ADMIN_DOMAIN,
+        proxy_hosts=load_proxy_hosts(),
     )
 
 

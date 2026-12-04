@@ -19,7 +19,7 @@ http://{{ admin_domain }} {
 }
 
 {% for page in pages %}
-{% for domain in page.domains %}
+{% for domain in page.domains if domain.hostname not in proxy_hosts %}
 http://{{ domain.hostname }} {
 {% if domain.hostname in proposal_hosts %}
 {{ proposals_handler() }}
@@ -37,7 +37,21 @@ http://{{ domain.hostname }} {
 }
 {% endfor %}
 {% endfor %}
-{% for hostname in proposal_only_hosts %}
+{% for hostname, proxy in proxy_hosts.items() %}
+http://{{ hostname }} {
+    reverse_proxy {{ proxy.upstream }} {
+        header_up Host {{ proxy.host }}
+        header_up X-Forwarded-Host {{ proxy.host }}
+{% if proxy.origin %}
+        header_up Origin {{ proxy.origin }}
+{% endif %}
+        transport http {
+            tls_server_name {{ proxy.tls_server_name }}
+        }
+    }
+}
+{% endfor %}
+{% for hostname in proposal_only_hosts if hostname not in proxy_hosts %}
 http://{{ hostname }} {
 {{ proposals_handler() }}
     handle {

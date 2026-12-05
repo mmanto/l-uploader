@@ -54,6 +54,26 @@ http://{{ hostname }} {
     }
 }
 {% endfor %}
+# Cooperadoras y paneles de gestion360 en su host de un solo nivel
+# (<label>-gestion360.kairosgroup.ar): los site blocks exactos de arriba le ganan;
+# este solo cubre los hosts que no estan listados. El SNI va dotted porque el
+# certificado del upstream es el wildcard *.gestion360.kairosgroup.ar.
+http://*.kairosgroup.ar {
+    @tenant_g360 header_regexp t_g360 host ^([a-z0-9-]+)-gestion360\.kairosgroup\.ar$
+    handle @tenant_g360 {
+        reverse_proxy https://192.168.1.149 {
+            header_up Host {re.t_g360.1}-gestion360.kairosgroup.ar
+            header_up X-Forwarded-Host {re.t_g360.1}-gestion360.kairosgroup.ar
+            header_up Origin https://{re.t_g360.1}-gestion360.kairosgroup.ar
+            transport http {
+                tls_server_name {re.t_g360.1}.gestion360.kairosgroup.ar
+            }
+        }
+    }
+    handle {
+        respond 404
+    }
+}
 {% for hostname in proposal_only_hosts if hostname not in proxy_hosts %}
 http://{{ hostname }} {
 {{ proposals_handler() }}

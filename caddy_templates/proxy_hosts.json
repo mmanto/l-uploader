@@ -64,13 +64,25 @@
   "admin-gestion360.kairosgroup.ar": {
     "upstream": "https://192.168.1.149",
     "tls_server_name": "admin.gestion360.kairosgroup.ar",
-    "host": "admin.gestion360.kairosgroup.ar",
-    "origin": "https://admin.gestion360.kairosgroup.ar"
+    "host": "admin-gestion360.kairosgroup.ar",
+    "origin": "https://admin-gestion360.kairosgroup.ar"
   },
   "demo-gestion360.kairosgroup.ar": {
     "upstream": "https://192.168.1.149",
     "tls_server_name": "demo.gestion360.kairosgroup.ar",
-    "host": "demo.gestion360.kairosgroup.ar",
-    "origin": "https://demo.gestion360.kairosgroup.ar"
+    "host": "demo-gestion360.kairosgroup.ar",
+    "origin": "https://demo-gestion360.kairosgroup.ar"
+  },
+  "partners-gestion360.kairosgroup.ar": {
+    "upstream": "https://192.168.1.149",
+    "tls_server_name": "partners.gestion360.kairosgroup.ar",
+    "host": "partners-gestion360.kairosgroup.ar",
+    "origin": "https://partners-gestion360.kairosgroup.ar"
+  },
+  "distrito-gestion360.kairosgroup.ar": {
+    "upstream": "https://192.168.1.149",
+    "tls_server_name": "distrito.gestion360.kairosgroup.ar",
+    "host": "distrito-gestion360.kairosgroup.ar",
+    "origin": "https://distrito-gestion360.kairosgroup.ar"
   }
 }

@@ -54,5 +54,23 @@
     "host": "admin.nodo360.kairosgroup.ar",
     "origin": "https://admin.nodo360.kairosgroup.ar",
     "insecure": true
+  },
+  "gestion360.kairosgroup.ar": {
+    "upstream": "https://192.168.1.149",
+    "tls_server_name": "gestion360.kairosgroup.ar",
+    "host": "gestion360.kairosgroup.ar",
+    "origin": "https://gestion360.kairosgroup.ar"
+  },
+  "admin-gestion360.kairosgroup.ar": {
+    "upstream": "https://192.168.1.149",
+    "tls_server_name": "admin.gestion360.kairosgroup.ar",
+    "host": "admin.gestion360.kairosgroup.ar",
+    "origin": "https://admin.gestion360.kairosgroup.ar"
+  },
+  "demo-gestion360.kairosgroup.ar": {
+    "upstream": "https://192.168.1.149",
+    "tls_server_name": "demo.gestion360.kairosgroup.ar",
+    "host": "demo.gestion360.kairosgroup.ar",
+    "origin": "https://demo.gestion360.kairosgroup.ar"
   }
 }

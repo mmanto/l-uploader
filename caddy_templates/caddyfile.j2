@@ -45,12 +45,14 @@ http://{{ hostname }} {
 {% if proxy.origin %}
         header_up Origin {{ proxy.origin }}
 {% endif %}
+{% if proxy.upstream.startswith('https://') %}
         transport http {
             tls_server_name {{ proxy.tls_server_name }}
 {% if proxy.insecure %}
             tls_insecure_skip_verify
 {% endif %}
         }
+{% endif %}
     }
 }
 {% endfor %}

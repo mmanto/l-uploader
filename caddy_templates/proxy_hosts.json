@@ -84,5 +84,9 @@
     "tls_server_name": "distrito.gestion360.kairosgroup.ar",
     "host": "distrito-gestion360.kairosgroup.ar",
     "origin": "https://distrito-gestion360.kairosgroup.ar"
+  },
+  "generic.kairosgroup.ar": {
+    "upstream": "http://192.168.1.210",
+    "host": "generic.kairosgroup.ar"
   }
 }

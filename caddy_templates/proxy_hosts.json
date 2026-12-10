@@ -88,5 +88,14 @@
   "generic.kairosgroup.ar": {
     "upstream": "http://192.168.1.210",
     "host": "generic.kairosgroup.ar"
+  },
+  "chra.elatech.io": {
+    "upstream": "http://chatbot_ra-web:3000",
+    "host": "chra.elatech.io",
+    "origin": "https://chra.elatech.io"
+  },
+  "apichra.elatech.io": {
+    "upstream": "http://chatbot_ra-api:8000",
+    "host": "apichra.elatech.io"
   }
 }
